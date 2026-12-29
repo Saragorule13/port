@@ -5,7 +5,7 @@ import { useState, useEffect, useRef } from "react";
 
 import PixelGirl from "./PixelGirl";
 import { createPlayground } from "./playground";
-import SpotifyCard, { type SpotifyCardHandle } from "@/components/ui/SpotifyCard";
+import SpotifyCard from "@/components/ui/SpotifyCard";
 import styles from "./Hero.module.css";
 
 const easeOut = [0.76, 0, 0.24, 1] as const;
@@ -20,14 +20,34 @@ const socialLinks = [
 export default function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const stage = useRef<HTMLDivElement>(null);
-  const player = useRef<SpotifyCardHandle>(null);
+  const [showPlayer, setShowPlayer] = useState(false);
+  const player = useRef<HTMLDivElement>(null);
   const game = useRef<ReturnType<typeof createPlayground> | null>(null);
 
   useEffect(() => {
-    const scene = createPlayground(stage.current!, () => player.current?.activate());
+    const scene = createPlayground(stage.current!, () => setShowPlayer(open => !open));
     game.current = scene;
     return () => scene.dispose();
   }, []);
+
+  useEffect(() => {
+    if (!showPlayer) return;
+    function dismiss(event: PointerEvent) {
+      const target = event.target as Element;
+      if (!player.current?.contains(target) && !target.closest("[data-part][role=button]")) {
+        setShowPlayer(false);
+      }
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") setShowPlayer(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", dismiss);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [showPlayer]);
 
   useEffect(() => {
     if (!resumeOpen) return;
@@ -37,7 +57,7 @@ export default function Hero() {
 
   return (
     <section id="home" className={styles.hero}>
-      <div ref={stage} className={styles.stage}>
+      <div ref={stage} className={styles.stage} data-player-open={showPlayer}>
 
         <div className={styles.wordmark}>
           <h1 aria-label="Sara.">
@@ -45,16 +65,20 @@ export default function Hero() {
               <span key={i} data-letter="" aria-hidden="true">{letter}</span>
             ))}
           </h1>
-          <PixelGirl onActivate={() => player.current?.activate()} />
+          <PixelGirl onActivate={() => setShowPlayer(open => !open)} />
         </div>
         <div className={styles.tools}>
           <button data-grab="" onClick={() => game.current?.toss()}>Drag me <span aria-hidden="true">✥</span></button>
           <button onClick={() => game.current?.reset()} aria-label="Reset animation">↺</button>
         </div>
       </div>
-      <div className={styles.spotify}>
-        <SpotifyCard ref={player} />
-      </div>
+      {showPlayer && (
+        <div ref={player} className={styles.spotify}>
+          <SpotifyCard />
+          <button className={styles.closePlayer} aria-label="Close Spotify player"
+            onClick={() => setShowPlayer(false)}>×</button>
+        </div>
+      )}
       <div className={styles.role}>Full-Stack Developer</div>
       <div className={styles.bar}>
         <span>Computer Science Student<br />India</span>

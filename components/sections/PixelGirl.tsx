@@ -65,7 +65,7 @@ function sprite(pixels: string[], x: number, y: number, flip = false, onActivate
   }));
   return (
     <span data-part="" role={onActivate ? "button" : undefined} tabIndex={onActivate ? 0 : undefined}
-      aria-label={onActivate ? "Play the last played track on Spotify" : undefined}
+      aria-label={onActivate ? "Show my last song on Spotify" : undefined}
       onKeyDown={onActivate ? event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
@@ -92,6 +92,14 @@ export default function PixelGirl({ onActivate }: { onActivate: () => void }) {
       {sprite(hand, 1, 28)}
       {sprite(hand, 24, 28, true)}
       {sprite(hoodie, 7, 19)}
+      <div className={styles.songHint} aria-hidden="true">
+        <span> my face to hear<br />my last song</span>
+        <svg viewBox="0 0 105 48" fill="none" stroke="currentColor" strokeWidth="2.2"
+          strokeLinecap="round" strokeLinejoin="round">
+          <path pathLength="1" d="M3 7C13 33 42 35 45 19C48 2 21 10 34 29C46 47 80 43 101 23"/>
+          <path pathLength="1" d="M83 25Q94 24 102 21Q98 29 97 39"/>
+        </svg>
+      </div>
       {sprite(head, 4, 0, false, onActivate)}
     </div>
   );

@@ -169,3 +169,52 @@
 
 
 
+.songHint {
+  display: none;
+  position: absolute;
+  right: 103%;
+  bottom: 65%;
+  width: clamp(148px, 16vw, 200px);
+  pointer-events: none;
+}
+.stage[data-player-open="false"]:not([data-playing]) .songHint { display: block }
+.songHint span {
+  display: block;
+  width: max-content;
+  text-align: center;
+  transform: rotate(-7deg);
+  font: 600 clamp(14px, 1.2vw, 19px)/1.15 "Segoe Print", "Bradley Hand", cursive;
+  letter-spacing: -.035em;
+}
+.songHint span::before { content: "Click" }
+.girl .songHint svg {
+  display: block;
+  margin: 3px 0 -14% auto;
+  width: 63%;
+  height: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .songHint path { stroke-dasharray: 1; animation: sketch .75s ease-out .25s backwards }
+  .songHint path + path { animation-duration: .2s; animation-delay: .95s }
+  @keyframes sketch { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
+}
+.stage .girl [role="button"] { cursor: pointer }
+.closePlayer {
+  position: absolute;
+  right: -8px;
+  top: -10px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: white;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .spotify { animation: revealPlayer .25s ease-out }
+  @keyframes revealPlayer { from { opacity: 0; transform: translateY(8px) } }
+}
+@media (pointer: coarse) {
+  .songHint span::before { content: "Tap" }
+}

@@ -2,10 +2,23 @@ import { Bodies, Body, Composite, Constraint, Engine, Vector } from "matter-js";
 
 export function createPlayground(stage: HTMLElement, activatePlayer: () => void) {
   const engine = Engine.create({ constraintIterations: 6 });
-  const nodes = Array.from(stage.querySelectorAll<HTMLElement>("[data-part], [data-letter]"));
-  const parts = nodes.filter(node => node.hasAttribute("data-part"));
-  const letters = nodes.filter(node => node.hasAttribute("data-letter"));
-  const sprites = [...parts, ...letters];
+  let parts: HTMLElement[] = [];
+  let letters: HTMLElement[] = [];
+  let sprites: HTMLElement[] = [];
+
+  // React can replace a sprite while the stage and its listeners stay mounted.
+  function syncSprites() {
+    const nextParts = Array.from(stage.querySelectorAll<HTMLElement>("[data-part]"));
+    const nextLetters = Array.from(stage.querySelectorAll<HTMLElement>("[data-letter]"));
+    const next = [...nextParts, ...nextLetters];
+    if (next.length !== sprites.length || next.some((node, i) => node !== sprites[i])) {
+      if (bodies.length) reset();
+      parts = nextParts;
+      letters = nextLetters;
+      sprites = next;
+    }
+    return parts.length === 10;
+  }
   const bodies: Body[] = [];
   const origins: Vector[] = [];
   let grip: Constraint | undefined;
@@ -94,6 +107,7 @@ export function createPlayground(stage: HTMLElement, activatePlayer: () => void)
   }
 
   function toss() {
+    if (!syncSprites()) return;
     start();
     const direction = bodies[8].position.x > stage.clientWidth / 2 ? -1 : 1;
     bodies.slice(0, parts.length).forEach((body, i) => {
@@ -110,6 +124,9 @@ export function createPlayground(stage: HTMLElement, activatePlayer: () => void)
   function down(event: PointerEvent) {
     const node = (event.target as Element).closest<HTMLElement>("[data-part], [data-letter], [data-grab]");
     if (!node || pointer !== undefined || event.button !== 0) return;
+    if (!syncSprites()) return;
+    const index = node.hasAttribute("data-grab") ? 8 : sprites.indexOf(node);
+    if (index < 0) return;
     event.preventDefault();
     stage.setPointerCapture(event.pointerId);
     pointer = event.pointerId;
@@ -122,7 +139,8 @@ export function createPlayground(stage: HTMLElement, activatePlayer: () => void)
       return;
     }
     start();
-    const body = bodies[node.hasAttribute("data-grab") ? 8 : sprites.indexOf(node)];
+    const body = bodies[index];
+    if (!body) return release();
     const cursor = point(event);
     grip = Constraint.create({ pointA: cursor, bodyB: body, pointB: Vector.sub(cursor, body.position),
       length: 0, stiffness: .16, damping: .22 });

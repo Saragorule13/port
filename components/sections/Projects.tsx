@@ -4,13 +4,41 @@ import { useRef, useState } from "react";
 import styles from "./Projects.module.css";
 import Image from "next/image";
 
-const projects = [
+type Project = {
+  title: string;
+  role: string;
+  description: string;
+  tags?: string[];
+  highlight?: string;
+  year?: string;
+  github?: string;
+  live?: string;
+  image?: string;
+  cover?: [string, string, string];
+};
+
+const projects: Project[] = [
+  {
+    title: "LedgerFlow",
+    role: "Agentic AI · FinTech · Full-Stack Development",
+    description: "An AI bookkeeping agent for Indian MSMEs that turns WhatsApp messages, invoices, voice notes and payment records into validated accounting entries. It supports multiple languages, flags duplicates and lets a person approve entries before they reach TallyPrime.",
+    tags: ["FastAPI", "PostgreSQL", "LangGraph", "Superlinked SIE", "WhatsApp Integration", "Tally XML"],
+    highlight: "Infer-a-thon Top 12 finalist among 200+ teams from 60+ countries.",
+    cover: ["#073e36", "#c5fa92", "M10 12H54V20H10ZM10 28H36V36H10ZM10 44H26V52H10ZM34 46L40 52L55 34"],
+  },
+  {
+    title: "Redeliver",
+    role: "Agentic AI · E-commerce · Logistics",
+    description: "An AI agent that helps customers recover failed deliveries through multilingual WhatsApp-style conversations. It validates addresses, reschedules deliveries, sends reminders and hands conversations over to a human when needed. It integrates with transportation management systems.",
+    tags: ["Next.js", "TypeScript", "Superlinked SIE", "REST APIs", "Server-Sent Events"],
+    cover: ["#ff582e", "#fff5dc", "M8 32A24 24 0 1 1 32 56H12M20 44L8 56L20 64M22 32H44M34 22L44 32L34 42"],
+  },
   {
     title: "Jackie",
     description:
-      "Local AI desktop assistant capable of voice interaction, application control, and local LLM execution.",
-    tags: ["Python", "Ollama", "Node.js", "Desktop"],
-    role: "Full Stack Developer",
+      "A privacy-first desktop assistant that runs entirely on your computer. It detects a wake word, recognizes speech and selects the right tools to automate system tasks without cloud inference.",
+    tags: ["Python", "Ollama", "Qwen", "Faster Whisper", "OpenWakeWord", "Docker"],
+    role: "Generative AI · Desktop Automation",
     year: "2025",
     live: "#",
     github: "https://github.com/Saragorule13/jackie",
@@ -19,13 +47,35 @@ const projects = [
   {
     title: "SocialIQ",
     description:
-      "AI-powered social media analytics dashboard providing intelligent insights using Langflow and Astra DB.",
-    tags: ["React", "Node.js", "Langflow", "MongoDB"],
-    role: "Full Stack Developer",
+      "An AI-powered social media analytics platform that analyzes sentiment, uncovers audience insights, measures engagement and recommends ways to improve performance.",
+    tags: ["React", "Vite", "Tailwind CSS", "FastAPI", "Astra DB", "Apify", "DistilBERT", "DeepSeek"],
+    role: "Artificial Intelligence · Data Analytics · Full-Stack Development",
+    highlight: "VNPS 2025 winner and national-level runner-up.",
     year: "2026",
     live: "https://social-iq-5jky.vercel.app/",
     github: "https://github.com/Saragorule13/SocialIQ",
     image: "/images/projects/socialiq.png",
+  },
+  {
+    title: "ProteinGT",
+    role: "Deep Learning · Bioinformatics · Research",
+    description: "A graph transformer framework for de novo protein function prediction that combines amino acid sequences, pretrained protein embeddings and three-dimensional structural information.",
+    tags: ["Python", "PyTorch", "PyTorch Geometric", "ESM-2", "AlphaFold", "MMseqs2"],
+    highlight: "5,605 proteins across 65 enzyme classes · 85.86% Micro-F1 · 71.7% Macro-F1 · 84.39% Weighted-F1",
+    cover: ["#19183d", "#afaaff", "M6 32C6 0 58 0 58 32S6 64 6 32ZM32 6C64 6 64 58 32 58S0 6 32 6ZM32 27V37M27 32H37"],
+  },
+  {
+    title: "Axisol",
+    role: "Web Design · UI/UX · Frontend Development",
+    description: "Redesigned and redeveloped Axisol’s corporate website with a modern visual identity, responsive layouts and clearer navigation to make the site easier to use.",
+    cover: ["#e1e7ee", "#172c46", "M6 54L32 8L58 54ZM20 54L32 32L44 54"],
+  },
+  {
+    title: "Abhyas Kendra",
+    role: "Full-Stack Development · EdTech",
+    description: "A full-stack educational platform with responsive interfaces, backend services, database management and integrated online payments.",
+    tags: ["React", "Node.js", "Express.js", "MongoDB", "Razorpay", "Firebase Hosting"],
+    cover: ["#ffdc75", "#5e301e", "M32 54Q22 44 6 46V12Q22 10 32 20Q42 10 58 12V46Q42 44 32 54V20"],
   },
   {
     title: "Jarvis AI",
@@ -84,15 +134,13 @@ export default function Projects() {
   return (
     <section id="projects" className={styles.gallery} aria-label="Selected projects">
       <div className={styles.layout}>
-        <h2 className="text-xs font-bold uppercase tracking-[0.25em] text-ink/55">
-          Selected projects
-        </h2>
-        <div className={styles.meta} aria-live="polite">
-          <div key={project.title} className={styles.reveal}>
-            <h3>{project.title}</h3>
-            <div className={styles.byline}>{project.role} <span>/</span> {project.year}</div>
+        <header className={styles.header}>
+          <h2>Selected projects</h2>
+          <div className={styles.index}>
+            {String(active + 1).padStart(2, "0")} / {projects.length}
+            <span aria-hidden="true"><i style={{ width: ((active + 1) / projects.length * 100) + "%" }} /></span>
           </div>
-        </div>
+        </header>
         <div ref={track} className={styles.track}
           onKeyDown={(event) => {
             if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -131,7 +179,7 @@ export default function Projects() {
                 tabIndex={index === active ? 0 : -1}
                 className={styles.preview}
                 style={{
-                  transform: `translate3d(${d * 101 - 50}%, ${d * -34 - 50}%, 0) rotate(${-6 * depth}deg) scale(${1 - depth * .15})`,
+                  transform: `translate3d(${d * 99 - 50}%, ${d * -19 - 50}%, 0) rotate(${-5 * depth}deg) scale(${1 - depth * .13})`,
                   transition: offset ? "none" : undefined,
                 }}
                 onClick={(event) => {
@@ -140,6 +188,19 @@ export default function Projects() {
                 <span className={styles.frame}>
                   {item.image ? (
                     <Image src={item.image} alt="" fill draggable={false} sizes="(max-width: 760px) 78vw, 48vw" />
+                  ) : item.cover ? (
+                    <span className={styles.cover} style={{ backgroundColor: item.cover[0], color: item.cover[1] }}>
+                      <svg className={styles.pattern} viewBox="0 0 640 400" fill="none" stroke="currentColor" aria-hidden="true">
+                        {Array.from({ length: 48 }, (_, i) => (
+                          <ellipse key={i} cx="484" cy="178" rx={108 + i * 2} ry={215 - i * 3}
+                            transform={`rotate(${i * (3 + index) + 24} 484 178)`} />
+                        ))}
+                      </svg>
+                      <svg className={styles.mark} viewBox="-4 -4 72 72" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
+                        <path d={item.cover[2]} />
+                      </svg>
+                      <strong>{item.title}</strong>
+                    </span>
                   ) : (
                     <span className={styles.jarvis}>
                       <span aria-hidden="true">
@@ -155,15 +216,20 @@ export default function Projects() {
             );
           })}
         </div>
-        <div className={styles.footer}>
-          <div className={styles.index}>0{active + 1} <span>/ 0{projects.length}</span></div>
+        <div className={styles.hint}>↔ &nbsp; Drag to explore</div>
+        <div className={styles.footer} aria-live="polite">
+          <div key={project.title} className={styles.reveal}>
+            <h3>{project.title}</h3>
+            <div className={styles.byline}>{project.role}{project.year && <> · {project.year}</>}</div>
+            <div className={styles.links}>
+              {project.github && <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>}
+              {project.live && project.live !== "#" && <a href={project.live} target="_blank" rel="noreferrer">Live site ↗</a>}
+            </div>
+          </div>
           <div key={active} className={styles.reveal}>
             <p>{project.description}</p>
-            <div className={styles.stack}>{project.tags.join("  ·  ")}</div>
-          </div>
-          <div className={styles.links}>
-            <a href={project.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-            {project.live !== "#" && <a href={project.live} target="_blank" rel="noreferrer">Live site ↗</a>}
+            {project.highlight && <div className={styles.highlight}>{project.highlight}</div>}
+            {project.tags && <ul className={styles.stack}>{project.tags.map(tag => <li key={tag}>{tag}</li>)}</ul>}
           </div>
         </div>
       </div>

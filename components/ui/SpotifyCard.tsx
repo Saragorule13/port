@@ -4,17 +4,14 @@
 import {
   useEffect,
 
-  useImperativeHandle,
   useRef,
   useState,
-  type RefObject,
 } from "react";
 import type { SpotifyPlayback } from "@/lib/spotify";
 import styles from "./SpotifyCard.module.css";
 
 type Payload = SpotifyPlayback & { error?: string };
 
-export type SpotifyCardHandle = { activate: () => void };
 
 async function requestPlayback(signal?: AbortSignal): Promise<SpotifyPlayback> {
   const res = await fetch("/api/spotify", { cache: "no-store", signal });
@@ -36,7 +33,6 @@ function timeAgo(iso: string) {
 }
 
 type Controller = {
-  togglePlay(): void;
   destroy(): void;
   addListener(event: "playback_update", listener: (event: { data: { isPaused: boolean } }) => void): void;
 };
@@ -58,7 +54,7 @@ function loadPlayer() {
   });
 }
 
-export default function SpotifyCard({ ref }: { ref: RefObject<SpotifyCardHandle | null> }) {
+export default function SpotifyCard() {
   const [playback, setPlayback] = useState<SpotifyPlayback | null>(null);
   const [failed, setFailed] = useState(false);
   const [listening, setListening] = useState(false);
@@ -130,16 +126,6 @@ export default function SpotifyCard({ ref }: { ref: RefObject<SpotifyCardHandle 
     };
   }, [id]);
 
-  useImperativeHandle(ref, () => ({
-    activate() {
-      if (player.current) player.current.togglePlay();
-      else if (track) window.open(track.url, "_blank", "noopener,noreferrer");
-      else if (playback?.configured === false && process.env.NODE_ENV === "development") {
-        window.location.assign("/api/spotify/login");
-      }
-    },
-  }));
-
   return (
     <aside className={styles.card} aria-label="Spotify player">
       <header>
@@ -161,3 +147,4 @@ export default function SpotifyCard({ ref }: { ref: RefObject<SpotifyCardHandle 
     </aside>
   );
 }
+
