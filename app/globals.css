@@ -3,6 +3,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-ink: #df103c;
+  --color-ink-dark: #94112c;
+  --color-paper: #fcfaf6;
   --color-muted: #6b7280;
   --color-border-light: #e5e7eb;
   --color-border-dark: #27272a;
@@ -11,8 +14,8 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a0a0a;
+  --background: #fcfaf6;
+  --foreground: #df103c;
 }
 
 html {
@@ -26,13 +29,13 @@ body {
 }
 
 ::selection {
-  background: #0a0a0a;
-  color: #ffffff;
+  background: #df103c;
+  color: #fcfaf6;
 }
 
 .dark ::selection {
-  background: #ffffff;
-  color: #0a0a0a;
+  background: #fcfaf6;
+  color: #df103c;
 }
 
 @utility container {

@@ -84,7 +84,7 @@ function RotatingWord() {
             {rotatingWords[index]}
           </motion.span>
         </AnimatePresence>
-        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-black" />
+        <span className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-ink" />
       </span>
     </span>
   );
@@ -93,8 +93,8 @@ function RotatingWord() {
 function Keyword({ children }: { children: React.ReactNode }) {
   return (
     <span className="group relative inline-block cursor-pointer">
-      <span className="font-semibold text-zinc-900">{children}</span>
-      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover:scale-x-100" />
+      <span className="font-semibold text-ink">{children}</span>
+      <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100" />
     </span>
   );
 }
@@ -120,14 +120,14 @@ function FadeUp({
 
 export default function About() {
   return (
-    <section id="about" className="bg-white px-8 py-32">
+    <section id="about" className="bg-paper px-8 py-32">
       <div className="mx-auto max-w-7xl">
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: easeOut }}
-          className="mb-6 text-xs font-bold uppercase tracking-[0.25em] text-zinc-400"
+          className="mb-6 text-xs font-bold uppercase tracking-[0.25em] text-ink/45"
         >
           About
         </motion.h2>
@@ -137,7 +137,7 @@ export default function About() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, ease: easeOut }}
-          className="max-w-4xl text-4xl font-black leading-[1.02] tracking-tight text-black md:text-6xl"
+          className="max-w-4xl text-4xl font-black leading-[1.02] tracking-tight text-ink md:text-6xl"
         >
           Hi, I&apos;m Sara — I build <RotatingWord />
           <br />
@@ -145,7 +145,7 @@ export default function About() {
         </motion.h3>
 
         <FadeUp delay={0.1}>
-          <p className="mt-10 max-w-3xl text-lg leading-relaxed text-zinc-600">
+          <p className="mt-10 max-w-3xl text-lg leading-relaxed text-ink/70">
             A Computer Science student who likes software that&apos;s both
             practical and a pleasure to use. Most days I&apos;m experimenting
             with <Keyword>AI</Keyword>, building{" "}
@@ -155,17 +155,17 @@ export default function About() {
         </FadeUp>
 
         <FadeUp delay={0.15}>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-600">
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/70">
             Lately I&apos;m deep in <Keyword>local LLMs</Keyword> and
             on-device AI — like{" "}
             <a
               href="#projects"
               data-cursor
               data-cursor-text="VIEW"
-              className="group relative inline-block font-semibold text-zinc-900"
+              className="group relative inline-block font-semibold text-ink"
             >
               Jackie
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </a>
             , an assistant that runs entirely offline. I love understanding how
             things work under the hood and turning ideas into products people
@@ -174,7 +174,7 @@ export default function About() {
         </FadeUp>
 
         <FadeUp delay={0.2}>
-          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-zinc-600">
+          <p className="mt-6 max-w-3xl text-lg leading-relaxed text-ink/70">
             When I step away from the keyboard I like slowing down — sketching
             when inspiration hits, losing myself in a book, and discovering
             films worth adding to{" "}
@@ -184,10 +184,10 @@ export default function About() {
               rel="noopener noreferrer"
               data-cursor
               data-cursor-text="REEL"
-              className="group relative inline-block font-semibold text-zinc-900"
+              className="group relative inline-block font-semibold text-ink"
             >
               Letterboxd
-              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-black transition-transform duration-300 ease-out group-hover:scale-x-100" />
+              <span className="absolute inset-x-0 -bottom-0.5 h-[2px] origin-left scale-x-0 bg-ink transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </a>
             . Here&apos;s what&apos;s on rotation right now.
           </p>
@@ -195,21 +195,21 @@ export default function About() {
 
         <div className="mt-20">
           <div className="mb-10 flex items-baseline justify-between">
-            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-zinc-400">
+            <h3 className="text-xs font-bold uppercase tracking-[0.25em] text-ink/45">
               Off the clock
             </h3>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-zinc-300">
+            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/30">
               05 each
             </span>
           </div>
           <div className="grid gap-12 md:grid-cols-3 md:gap-8">
             {categories.map((category) => (
               <div key={category.label}>
-                <div className="mb-6 flex items-baseline justify-between border-b border-zinc-900 pb-3">
-                  <h4 className="text-lg font-black tracking-tight text-zinc-900">
+                <div className="mb-6 flex items-baseline justify-between border-b border-ink pb-3">
+                  <h4 className="text-lg font-black tracking-tight text-ink">
                     {category.label}
                   </h4>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-zinc-400">
+                  <span className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink/45">
                     {category.note}
                   </span>
                 </div>
@@ -217,17 +217,17 @@ export default function About() {
                   {category.items.map((item, i) => (
                     <li
                       key={item}
-                      className="group flex cursor-pointer items-baseline justify-between gap-4 border-b border-zinc-200 py-4"
+                      className="group flex cursor-pointer items-baseline justify-between gap-4 border-b border-ink/15 py-4"
                     >
                       <span className="flex items-baseline gap-4">
-                        <span className="text-[10px] font-bold tabular-nums text-zinc-300 transition-colors duration-300 group-hover:text-zinc-900">
+                        <span className="text-[10px] font-bold tabular-nums text-ink/30 transition-colors duration-300 group-hover:text-ink">
                           0{i + 1}
                         </span>
-                        <span className="text-base font-semibold text-zinc-700 transition-all duration-300 group-hover:translate-x-1 group-hover:text-zinc-900 md:text-lg">
+                        <span className="text-base font-semibold text-ink/70 transition-all duration-300 group-hover:translate-x-1 group-hover:text-ink md:text-lg">
                           {item}
                         </span>
                       </span>
-                      <span className="-translate-x-2 text-zinc-900 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
+                      <span className="-translate-x-2 text-ink opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100">
                         &rarr;
                       </span>
                     </li>
@@ -239,7 +239,7 @@ export default function About() {
         </div>
       </div>
 
-      <div className="mt-24 overflow-hidden border-t border-zinc-200 pt-8">
+      <div className="mt-24 overflow-hidden border-t border-ink/15 pt-8">
         <motion.div
           className="flex w-max whitespace-nowrap"
           animate={{ x: ["0%", "-50%"] }}
@@ -248,10 +248,10 @@ export default function About() {
           {[...marqueeItems, ...marqueeItems].map((item, i) => (
             <span
               key={i}
-              className="mx-6 text-sm font-bold uppercase tracking-[0.25em] text-zinc-300"
+              className="mx-6 text-sm font-bold uppercase tracking-[0.25em] text-ink/30"
             >
               {item}
-              <span className="ml-12 inline-block h-1 w-1 rounded-full bg-zinc-300" />
+              <span className="ml-12 inline-block h-1 w-1 rounded-full bg-ink/25" />
             </span>
           ))}
         </motion.div>

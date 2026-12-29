@@ -1,9 +1,9 @@
 export default function Footer() {
   return (
-    <footer id="footer" className="relative bg-white px-8 py-24">
+    <footer id="footer" className="relative bg-paper px-8 py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-4 gap-16">
         <div>
-          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-ink/50">
             Navigation
           </h4>
           <div className="flex flex-col gap-3">
@@ -12,7 +12,7 @@ export default function Footer() {
                 key={item}
                 href={`#${item.toLowerCase()}`}
                 data-cursor
-                className="text-sm text-zinc-600 transition-colors hover:text-black"
+                className="text-sm text-ink/70 transition-colors hover:text-ink-dark"
               >
                 {item}
               </a>
@@ -20,7 +20,7 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-ink/50">
             Social
           </h4>
           <div className="flex flex-col gap-3">
@@ -45,7 +45,7 @@ export default function Footer() {
                 rel="noopener noreferrer"
                 data-cursor
                 data-cursor-text={item.text}
-                className="text-sm text-zinc-600 transition-colors hover:text-black"
+                className="text-sm text-ink/70 transition-colors hover:text-ink-dark"
               >
                 {item.label}
               </a>
@@ -53,7 +53,7 @@ export default function Footer() {
           </div>
         </div>
         <div>
-          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-ink/50">
             Contact
           </h4>
           <div className="flex flex-col gap-3">
@@ -61,7 +61,7 @@ export default function Footer() {
               href="mailto:gorulesaravk13@gmail.com"
               data-cursor
               data-cursor-text="MAIL"
-              className="text-sm text-zinc-600 transition-colors hover:text-black"
+              className="text-sm text-ink/70 transition-colors hover:text-ink-dark"
             >
               gorulesaravk13@gmail.com
             </a>
@@ -69,7 +69,7 @@ export default function Footer() {
               href="tel:+918999443918"
               data-cursor
               data-cursor-text="CALL"
-              className="text-sm text-zinc-600 transition-colors hover:text-black"
+              className="text-sm text-ink/70 transition-colors hover:text-ink-dark"
             >
               +91 89994 43918
             </a>
@@ -79,23 +79,23 @@ export default function Footer() {
               rel="noopener noreferrer"
               data-cursor
               data-cursor-text="CHAT"
-              className="text-sm text-zinc-600 transition-colors hover:text-black"
+              className="text-sm text-ink/70 transition-colors hover:text-ink-dark"
             >
               WhatsApp — @imsarsss
             </a>
           </div>
         </div>
         <div>
-          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-zinc-400">
+          <h4 className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-ink/50">
             Based in
           </h4>
-          <p className="text-sm leading-relaxed text-zinc-600">
+          <p className="text-sm leading-relaxed text-ink/70">
             India
           </p>
         </div>
       </div>
-      <div className="mx-auto mt-24 max-w-7xl border-t border-zinc-200 pt-8">
-        <p className="text-xs text-zinc-400">
+      <div className="mx-auto mt-24 max-w-7xl border-t border-ink/15 pt-8">
+        <p className="text-xs text-ink/50">
           &copy; {new Date().getFullYear()} Sara Gorule. All rights reserved.
         </p>
       </div>

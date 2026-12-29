@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Shell(npm:*)",
+      "Shell(npx tsc --noEmit)",
+      "Shell($css = Get-ChildItem -Path .next -Recurse -Filter *.css | Select-Object -First 3; foreach ($f in $css) { Write-Output \"FILE: $($f.FullName)\"; Select-String -Path $f.FullName -Pattern 'bg-paper|text-ink|border-paper|--color-ink' -AllMatches | Select-Object -First 5 | ForEach-Object { $_.Line.Substring(0, [Math]::Min(200, $_.Line.Length)) } })",
+      "powershell"
+    ],
+    "deny": [],
+    "defaultMode": "default"
+  }
+}

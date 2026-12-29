@@ -73,7 +73,7 @@ export default function MagneticCursor() {
           opacity: active ? 1 : 0.3,
         }}
         transition={{ duration: 0.3, ease: easeOut }}
-        className="flex items-center justify-center rounded-full border-black"
+        className="flex items-center justify-center rounded-full border-ink"
         style={{
           borderStyle: "solid",
           translate: "-50% -50%",
@@ -84,7 +84,7 @@ export default function MagneticCursor() {
             initial={{ opacity: 0, y: 2 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.2 }}
-            className="text-[10px] font-bold uppercase tracking-[0.15em] text-black whitespace-nowrap"
+            className="text-[10px] font-bold uppercase tracking-[0.15em] text-ink whitespace-nowrap"
           >
             {label}
           </motion.span>

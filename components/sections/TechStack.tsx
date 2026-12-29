@@ -85,7 +85,7 @@ export default function TechStack() {
   } | null>(null);
 
   return (
-    <section className="relative bg-white px-6 py-32 md:px-10 lg:px-14 lg:py-48 overflow-hidden">
+    <section className="relative bg-paper px-6 py-32 md:px-10 lg:px-14 lg:py-48 overflow-hidden">
       <TechnicalGrid />
 
       <div className="relative z-10 mx-auto max-w-7xl">
@@ -94,7 +94,7 @@ export default function TechStack() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0, 1] }}
-          className="block mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-zinc-400"
+          className="block mb-4 text-[10px] font-bold uppercase tracking-[0.25em] text-ink/45"
         >
           Tools &amp; Technologies
         </motion.span>
@@ -122,7 +122,7 @@ export default function TechStack() {
               viewport={{ once: true, margin: "-50px" }}
               className={catIdx === categories.length - 1 && categories.length % 2 !== 0 ? "md:col-span-2" : ""}
             >
-              <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-zinc-500">
+              <h3 className="mb-6 text-sm font-bold uppercase tracking-[0.2em] text-ink/55">
                 {cat.label}
               </h3>
 
@@ -150,8 +150,8 @@ export default function TechStack() {
                         transition={{ duration: 0.25, ease: [0.25, 0.1, 0, 1] }}
                         className={`inline-block rounded-full border px-4 py-1.5 text-xs font-medium tracking-wide transition-colors duration-300 ${
                           isHovered
-                            ? "border-black bg-black text-white"
-                            : "border-zinc-300 text-zinc-700"
+                            ? "border-ink bg-ink text-paper"
+                            : "border-ink/30 text-ink/70"
                         }`}
                       >
                         {item.name}
@@ -164,7 +164,7 @@ export default function TechStack() {
                           y: isHovered ? 0 : 4,
                         }}
                         transition={{ duration: 0.2, ease: [0.25, 0.1, 0, 1] }}
-                        className="absolute left-0 top-full mt-2 w-56 text-[11px] leading-snug text-zinc-400 pointer-events-none"
+                        className="absolute left-0 top-full mt-2 w-56 text-[11px] leading-snug text-ink/45 pointer-events-none"
                       >
                         {item.description}
                       </motion.p>

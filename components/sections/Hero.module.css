@@ -1,0 +1,171 @@
+﻿.hero {
+  --ink: #df103c;
+  --type: min(19vw, 43svh, 26rem);
+  --seat-width: calc(var(--type) * .68);
+  --seat-height: calc(var(--type) * .16);
+  --perch: calc(var(--seat-height) + var(--type) * .05);
+  --gutter: max(3.8vw, 24px, (100vw - 1488px) / 2);
+  position: relative;
+  min-height: 560px;
+  height: 100svh;
+  overflow: hidden;
+  background: #fcfaf6;
+}
+.stage {
+  position: absolute;
+  inset: 0 0 17%;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.spotify {
+  position: absolute;
+  top: clamp(96px, 14%, 150px);
+  right: var(--gutter);
+  z-index: 6;
+  width: clamp(305px, 27vw, 380px);
+}
+.wordmark {
+  position: absolute;
+  bottom: 15%;
+  left: var(--gutter);
+  width: max-content;
+}
+.stage h1 {
+  display: flex;
+  font-size: var(--type);
+  line-height: .85;
+  font-weight: 900;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.stage h1 [data-letter]:last-child {
+  align-self: flex-end;
+  width: var(--seat-width);
+  height: var(--seat-height);
+  margin: 0 0 .05em .14em;
+  background: currentColor;
+  overflow: hidden;
+  text-indent: -2em;
+}
+.stage [data-letter], .girl > span, .stage [data-grab] {
+  cursor: grab;
+  touch-action: none;
+}
+.stage:active [data-letter], .stage:active .girl > span { cursor: grabbing }
+.girl {
+  position: absolute;
+  /* The seat meets the sprite at row 37. Legs extend below it. */
+  font-size: min(11.5px, calc(var(--seat-width) / 35), calc((max(70svh, 392px) - var(--perch) - 84px) / 37));
+  width: 32em;
+  height: 37em;
+  right: calc(var(--seat-width) / 2 - 16em);
+  bottom: var(--perch);
+  pointer-events: none;
+}
+.girl > span {
+  position: absolute;
+  pointer-events: auto;
+}
+.stage:not([data-playing]) .girl { pointer-events: auto }
+.girl svg { width: 100%; height: 100%; pointer-events: none }
+.stage:not([data-playing]) .girl > span:is(:nth-child(3), :nth-child(4)) {
+  /* The toes extend two pixels beyond the shins in the mirrored sprites. */
+  transform-origin: 60% 0;
+  animation: swing 3.2s cubic-bezier(.37, 0, .63, 1) infinite;
+}
+.stage:not([data-playing]) .girl > span:nth-child(4) {
+  transform-origin: 40% 0;
+  animation-delay: -.68s;
+  --outward: -1;
+}
+@keyframes swing {
+  0%, 100% { transform: rotate(calc(12deg * var(--outward, 1))) }
+  24% { transform: rotate(calc(-2deg * var(--outward, 1))) }
+  49% { transform: rotate(calc(9deg * var(--outward, 1))) }
+  75% { transform: rotate(0deg) }
+}
+.stage:not([data-playing]) .girl > span:last-child {
+  transform-origin: 50% 85%;
+  animation: nod 1.6s steps(5) infinite;
+}
+.stage:not([data-playing]) .girl::after {
+  content: "\2726";
+  position: absolute;
+  top: 4%;
+  right: -6%;
+  font-size: 3.4em;
+  text-shadow: -10.1em 2em currentColor, -1.4em -1.1em currentColor;
+  animation: sparkle 1.6s steps(4) infinite;
+}
+@keyframes nod {
+  0%,100% { transform: rotate(-3deg) }
+  50% { transform: translateY(.45em) rotate(3deg) }
+}
+@keyframes sparkle {
+  0%,100% { opacity: .1; transform: translateY(.3em) }
+  50% { opacity: 1; transform: translateY(-.25em) }
+}
+.tools, .role, .bar {
+  position: absolute;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tools {
+  top: 86.75%;
+  right: var(--gutter);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+.tools button, .bar button { cursor: pointer; text-transform: inherit }
+.tools button:last-child { font-size: 21px }
+.tools button:hover, .bar :is(a,button):hover { color: #94112c }
+.role {
+  left: var(--gutter);
+  top: 73%;
+  font-size: clamp(12px, 1.1vw, 18px);
+  font-family: var(--font-geist-mono), monospace;
+}
+.bar {
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 10%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.8;
+}
+.bar div { display: flex; gap: 2vw }
+@media (max-aspect-ratio: 4/3), (max-width: 860px) {
+  .hero { --type: min(27vw, 24svh); --gutter: 5vw }
+  .tools { top: 48%; left: var(--gutter); right: auto; flex-direction: column; gap: 0 }
+  .spotify {
+    top: clamp(88px, 11%, 120px);
+    right: 5vw;
+    width: min(90vw, 330px);
+  }
+  .bar { flex-wrap: wrap; gap: 12px; bottom: 5%; font-size: 10px }
+  .bar div { gap: 4vw }
+}
+@media (max-width: 860px), (max-aspect-ratio: 4/3) {
+  .hero { min-height: 900px }
+  .spotify { top: 80px }
+}
+@media (max-width: 600px) {
+  .bar div { width: 100%; justify-content: space-between; gap: 0 }
+  .tools { font-size: 9px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage:not([data-playing]) .girl > span:is(:nth-child(3), :nth-child(4)),
+  .stage:not([data-playing]) .girl > span:last-child,
+  .stage:not([data-playing]) .girl::after { animation: none }
+}
+
+
+
+

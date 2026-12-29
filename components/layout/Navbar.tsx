@@ -72,7 +72,7 @@ export default function Navbar() {
             className="relative z-50"
           >
             <motion.span
-              animate={{ color: menuOpen ? "#ffffff" : "#0a0a0a" }}
+              animate={{ color: menuOpen ? "#fcfaf6" : "#df103c" }}
               transition={{ duration: 0.4, ease: easeOut }}
               className="text-sm font-bold uppercase tracking-widest"
             >
@@ -86,7 +86,7 @@ export default function Navbar() {
             className="relative z-50 flex items-center gap-2"
           >
             <motion.span
-              animate={{ color: menuOpen ? "#ffffff" : "#0a0a0a" }}
+              animate={{ color: menuOpen ? "#fcfaf6" : "#df103c" }}
               transition={{ duration: 0.4, ease: easeOut }}
               className="text-[11px] font-medium uppercase tracking-[0.2em]"
             >
@@ -95,7 +95,7 @@ export default function Navbar() {
             <motion.span
               animate={{
                 rotate: menuOpen ? 45 : 0,
-                color: menuOpen ? "#ffffff" : "#0a0a0a",
+                color: menuOpen ? "#fcfaf6" : "#df103c",
               }}
               transition={{ duration: 0.4, ease: easeOut }}
               className="text-sm"
@@ -113,7 +113,7 @@ export default function Navbar() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.6, ease: easeOut }}
-            className="fixed inset-0 z-40 bg-[#1a1a1a]/90"
+            className="fixed inset-0 z-40 bg-ink/95"
           >
             <div className="mx-auto flex h-full max-w-7xl flex-col px-6 md:px-10 lg:px-14">
               <div className="flex flex-1 items-center justify-end">
@@ -127,7 +127,7 @@ export default function Navbar() {
                       exit="exit"
                       onClick={() => handleNavClick(item.href)}
                       data-cursor
-                      className="group text-right text-4xl font-bold uppercase tracking-tight text-white/90 transition-colors hover:text-white md:text-5xl lg:text-6xl"
+                      className="group text-right text-4xl font-bold uppercase tracking-tight text-paper/90 transition-colors hover:text-paper md:text-5xl lg:text-6xl"
                     >
                       <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">
                         {item.label}
@@ -144,13 +144,13 @@ export default function Navbar() {
                   transition={{ delay: 0.6, duration: 0.6, ease: easeOut }}
                   className="flex flex-col gap-1"
                 >
-                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-paper/60">
                     FULL-STACK DEVELOPER
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-paper/60">
                     BUILDING MODERN WEB EXPERIENCES
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-zinc-400">
+                  <span className="text-[10px] font-medium uppercase tracking-[0.2em] text-paper/60">
                     WITH CREATIVE INTERACTIONS.
                   </span>
                 </motion.div>
@@ -173,7 +173,7 @@ export default function Navbar() {
                         link.label === "LINKEDIN" ? "VIEW" :
                         link.label === "LEETCODE" ? "SOLVE" : "MAIL"
                       }
-                      className="text-[11px] font-medium uppercase tracking-[0.2em] text-zinc-400 transition-all duration-300 hover:text-white hover:translate-x-0.5"
+                      className="text-[11px] font-medium uppercase tracking-[0.2em] text-paper/60 transition-all duration-300 hover:text-paper hover:translate-x-0.5"
                     >
                       {link.label}
                     </a>
